@@ -25,7 +25,7 @@ const shareOf = (line, name) => splitEvenly(lineTotal(line), line.sharedBy.lengt
 /** What each person owes. */
 export function shares(lines) {
   return people(lines).map((name) => {
-    const ordered = lines.filter((line) => line.by === name);
+    const ordered = lines.filter((line) => line.by === name && !line.sharedBy);
     const shared = lines.filter((line) => line.sharedBy?.includes(name));
     return { name, amount: add(ordered.map(lineTotal)) + add(shared.map((line) => shareOf(line, name))) };
   });
